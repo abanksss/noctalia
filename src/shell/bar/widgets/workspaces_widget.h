@@ -42,6 +42,11 @@ enum class WorkspacesSortOrder : std::uint8_t {
   Number,
 };
 
+enum class WorkspacesCrossOutputSwitch : std::uint8_t {
+  Focus,
+  Pull,
+};
+
 // The workspace name without a leading "<index>:" such as Sway's "1: web", or "<index>" if nothing follows.
 std::string_view workspaceDisplayName(const Workspace& workspace);
 
@@ -64,6 +69,7 @@ public:
     bool hideWhenEmpty = false;
     std::vector<std::string> monitors;
     std::string separator;
+    WorkspacesCrossOutputSwitch crossOutputSwitch = WorkspacesCrossOutputSwitch::Focus;
     float pillScale = 1.0F;
     float activePillSize = 2.2F;
     float inactivePillSize = 1.0F;
@@ -194,6 +200,7 @@ private:
   bool m_hideWhenEmpty = false;
   std::vector<std::string> m_monitors;
   std::string m_separator;
+  WorkspacesCrossOutputSwitch m_crossOutputSwitch = WorkspacesCrossOutputSwitch::Focus;
   float m_pillScale = 1.0F;
   float m_activePillSize = 2.2F;
   float m_inactivePillSize = 1.0F;
